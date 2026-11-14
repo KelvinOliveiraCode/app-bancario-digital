@@ -18,7 +18,7 @@ Working and tested: **40 JUnit tests** passing (`mvn test`), BUILD SUCCESS. Acad
 - **Transfers** (`TransferenciaController`): `POST /transferencias` validates balance and source/target accounts; fails with `SaldoInsuficienteException`.
 - **Statement** (`ExtratoController`): `GET /extrato/{contaId}` returns the account entries.
 - **Global error handling** (`GlobalExceptionHandler`): maps missing account, invalid operation and insufficient balance to error responses with `ErrorResponse`.
-- **Frontend**: three screens (accounts, transfers, statement by account) in React Router.
+- Frontend: three screens (accounts, transfers, statement by account) in React Router.
 
 ## Architecture
 
@@ -43,7 +43,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 app-bancario-digital/
 ├── pom.xml · BRIEF.md
 ├── src/main/java/com/bancodigital/app/
@@ -84,7 +84,7 @@ curl -X POST localhost:8080/transferencias -H 'Content-Type: application/json' \
 cd frontend && npm install && npm run dev
 ```
 
-Note: the database is in memory (`create-drop`) — data is lost on every restart.
+Note: the database is in memory (`create-drop`), data is lost on every restart.
 
 ## Tests and quality
 
@@ -98,10 +98,10 @@ mvn test
 
 ## Technical decisions and trade-offs
 
-- **In-memory H2**: starts and tears down with no infrastructure; in exchange, nothing persists between runs.
-- **controller/service/repository layers**: keeps HTTP apart from business rules and enables per-layer tests; in exchange, more files for a small domain.
-- **Domain exceptions + global handler**: consistent error responses in one place.
-- **Frontend kept in `frontend/`**: independent build from Maven; in exchange, two commands to bring the whole project up.
+- In-memory H2: starts and tears down with no infrastructure; in exchange, nothing persists between runs.
+- controller/service/repository layers: keeps HTTP apart from business rules and enables per-layer tests; in exchange, more files for a small domain.
+- Domain exceptions + global handler: consistent error responses in one place.
+- Frontend kept in `frontend/`: independent build from Maven; in exchange, two commands to bring the whole project up.
 
 ## Known limitations and roadmap
 
@@ -115,6 +115,6 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira.
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira.
 
 **Author**: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)

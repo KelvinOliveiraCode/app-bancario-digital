@@ -18,7 +18,7 @@ Funcional e testado: **40 testes JUnit** passando (`mvn test`), BUILD SUCCESS. P
 - **Transferências** (`TransferenciaController`): `POST /transferencias` valida saldo e origem/destino; falha com `SaldoInsuficienteException`.
 - **Extrato** (`ExtratoController`): `GET /extrato/{contaId}` devolve os lançamentos da conta.
 - **Tratamento global de erros** (`GlobalExceptionHandler`): mapeia conta inexistente, operação inválida e saldo insuficiente para respostas de erro com `ErrorResponse`.
-- **Frontend**: três telas (contas, transferências, extrato por conta) em React Router.
+- Frontend: três telas (contas, transferências, extrato por conta) em React Router.
 
 ## Arquitetura
 
@@ -43,7 +43,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 app-bancario-digital/
 ├── pom.xml · BRIEF.md
 ├── src/main/java/com/bancodigital/app/
@@ -84,7 +84,7 @@ curl -X POST localhost:8080/transferencias -H 'Content-Type: application/json' \
 cd frontend && npm install && npm run dev
 ```
 
-Observação: o banco é em memória (`create-drop`) — os dados somem a cada reinício.
+Observação: o banco é em memória (`create-drop`), os dados somem a cada reinício.
 
 ## Testes e qualidade
 
@@ -98,10 +98,10 @@ mvn test
 
 ## Decisões técnicas e trade-offs
 
-- **H2 em memória**: sobe e derruba sem infraestrutura; em troca, não persiste nada entre execuções.
-- **Camadas controller/service/repository**: separa HTTP de regra de negócio, facilitando os testes por camada; em troca, mais arquivos para um domínio pequeno.
-- **Exceções de domínio + handler global**: respostas de erro consistentes em um só lugar.
-- **Frontend separado em `frontend/`**: build independente do Maven; em troca, dois comandos para subir o projeto inteiro.
+- H2 em memória: sobe e derruba sem infraestrutura; em troca, não persiste nada entre execuções.
+- Camadas controller/service/repository: separa HTTP de regra de negócio, facilitando os testes por camada; em troca, mais arquivos para um domínio pequeno.
+- Exceções de domínio + handler global: respostas de erro consistentes em um só lugar.
+- Frontend separado em `frontend/`: build independente do Maven; em troca, dois comandos para subir o projeto inteiro.
 
 ## Limitações conhecidas e roadmap
 
